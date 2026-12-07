@@ -330,6 +330,7 @@
 </footer>
 
 <script src="images.js"></script>
+<script src="packs.js"></script>
 <script>
 const WA = '201055807373';
 const CHANNEL = 'https://whatsapp.com/channel/0029Vb6dPEL2f3EKZgPZBk0S';
@@ -427,37 +428,37 @@ const STORE = [
     group: 'نقاط FC',
     img: IMG.fc,
     items: [
-      { name: '40 نقطة FC', price: '19.99' },
-      { name: '100 نقطة FC', price: '49.99' },
-      { name: '520 نقطة FC', price: '249.99' },
-      { name: '1,070 نقطة FC', price: '499.99' },
-      { name: '2,200 نقطة FC', price: '999.99' },
-      { name: '5,750 نقطة FC', price: '2,499.99' },
-      { name: '12,000 نقطة FC', price: '4,999.99' }
+      { name: '40 نقطة FC', img: 'fc40', price: '19.99' },
+      { name: '100 نقطة FC', img: 'fc100', price: '49.99' },
+      { name: '520 نقطة FC', img: 'fc520', price: '249.99' },
+      { name: '1,070 نقطة FC', img: 'fc1070', price: '499.99' },
+      { name: '2,200 نقطة FC', img: 'fc2200', price: '999.99' },
+      { name: '5,750 نقطة FC', img: 'fc5750', price: '2,499.99' },
+      { name: '12,000 نقطة FC', img: 'fc12000', price: '4,999.99' }
     ]
   },
   {
     group: 'نقاط FC مضاعفة 2X',
     img: IMG.x2,
     items: [
-      { name: '80 نقطة FC مضاعفة', price: '19.99' },
-      { name: '200 نقطة FC مضاعفة', price: '49.99' },
-      { name: '1,000 نقطة FC مضاعفة', price: '249.99' },
-      { name: '2,000 نقطة FC مضاعفة', price: '499.99' },
-      { name: '4,000 نقطة FC مضاعفة', price: '999.99' },
-      { name: '10,000 نقطة FC مضاعفة', price: '2,499.99' }
+      { name: '80 نقطة FC مضاعفة', img: 'x80', price: '19.99' },
+      { name: '200 نقطة FC مضاعفة', img: 'x200', price: '49.99' },
+      { name: '1,000 نقطة FC مضاعفة', img: 'x1000', price: '249.99' },
+      { name: '2,000 نقطة FC مضاعفة', img: 'x2000', price: '499.99' },
+      { name: '4,000 نقطة FC مضاعفة', img: 'x4000', price: '999.99' },
+      { name: '10,000 نقطة FC مضاعفة', img: 'x10000', price: '2,499.99' }
     ]
   },
   {
     group: 'فضة',
     img: IMG.silver,
     items: [
-      { name: '39 فضة', price: '19.99' },
-      { name: '99 فضة', price: '49.99' },
-      { name: '499 فضة', price: '249.99' },
-      { name: '999 فضة', price: '499.99' },
-      { name: '1,999 فضة', price: '999.99' },
-      { name: '4,999 فضة', price: '2,499.99' }
+      { name: '39 فضة', img: 's39', price: '19.99' },
+      { name: '99 فضة', img: 's99', price: '49.99' },
+      { name: '499 فضة', img: 's499', price: '249.99' },
+      { name: '999 فضة', img: 's999', price: '499.99' },
+      { name: '1,999 فضة', img: 's1999', price: '999.99' },
+      { name: '4,999 فضة', img: 's4999', price: '2,499.99' }
     ]
   },
   {
@@ -547,7 +548,7 @@ function renderStore() {
     <div class="products">
       ${g.items.map(p => `
         <div class="product">
-          <img src="${p.img || g.img}" alt="${esc(p.name)}" loading="lazy" width="64" height="64" />
+          <img src="${(window.HAMO_PACKS||{})[p.img] || p.img || g.img}" alt="${esc(p.name)}" loading="lazy" width="64" height="64" />
           <div class="p-name">${esc(p.name)}</div>
           <div class="p-price">${esc(p.price)} <small>ج.م</small></div>
           <a class="btn btn-primary" href="${orderLink(p.name)}" target="_blank" rel="noopener">اطلب</a>
