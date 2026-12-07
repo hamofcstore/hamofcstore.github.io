@@ -331,6 +331,7 @@
 
 <script src="images.js"></script>
 <script src="packs.js"></script>
+<script src="packs2.js"></script>
 <script>
 const WA = '201055807373';
 const CHANNEL = 'https://whatsapp.com/channel/0029Vb6dPEL2f3EKZgPZBk0S';
@@ -405,28 +406,9 @@ const CODES = [
 ];
 const CODES_SRC = 'https://zenithfcm.com/fc-mobile-redeem-codes';
 
-const IMG = {
-  bf: 'https://hamo-store.pages.dev/img/bf.png',
-  fc: 'https://hamo-store.pages.dev/img/fc.png',
-  x2: 'https://hamo-store.pages.dev/img/x2.png',
-  silver: 'https://hamo-store.pages.dev/img/silver.png',
-  pass: 'https://hamo-store.pages.dev/img/pass.png'
-};
-
 const STORE = [
   {
-    group: 'عروض بلاك فرايداي',
-    note: 'الحد 1 لكل حساب',
-    img: IMG.bf,
-    items: [
-      { name: 'عرض بلاك فرايداي 1 — Draft Voucher + 200 FC Points + 300 Shards', price: '99.99' },
-      { name: 'عرض بلاك فرايداي برو — 3 Draft Vouchers + 400 FC Points + 750 Shards', price: '249.99' },
-      { name: 'عرض بلاك فرايداي ألترا — 7 Draft Vouchers + 1000 FC Points + 1500 Shards', price: '499.99' }
-    ]
-  },
-  {
     group: 'نقاط FC',
-    img: IMG.fc,
     items: [
       { name: '40 نقطة FC', img: 'fc40', price: '19.99' },
       { name: '100 نقطة FC', img: 'fc100', price: '49.99' },
@@ -434,39 +416,78 @@ const STORE = [
       { name: '1,070 نقطة FC', img: 'fc1070', price: '499.99' },
       { name: '2,200 نقطة FC', img: 'fc2200', price: '999.99' },
       { name: '5,750 نقطة FC', img: 'fc5750', price: '2,499.99' },
-      { name: '12,000 نقطة FC', img: 'fc12000', price: '4,999.99' }
+      { name: '12,000 نقطة FC', img: 'fc12000', price: '4,999.99' },
+      { name: '24,500 نقطة FC', img: 'fc24500', price: '10,000' },
+      { name: '62,000 نقطة FC', img: 'fc62000', price: '24,999.99' }
     ]
   },
   {
     group: 'نقاط FC مضاعفة 2X',
-    img: IMG.x2,
+    note: 'حد 1 لكل حساب',
     items: [
       { name: '80 نقطة FC مضاعفة', img: 'x80', price: '19.99' },
       { name: '200 نقطة FC مضاعفة', img: 'x200', price: '49.99' },
       { name: '1,000 نقطة FC مضاعفة', img: 'x1000', price: '249.99' },
       { name: '2,000 نقطة FC مضاعفة', img: 'x2000', price: '499.99' },
       { name: '4,000 نقطة FC مضاعفة', img: 'x4000', price: '999.99' },
-      { name: '10,000 نقطة FC مضاعفة', img: 'x10000', price: '2,499.99' }
+      { name: '10,000 نقطة FC مضاعفة', img: 'x10000', price: '2,499.99' },
+      { name: '20,000 نقطة FC مضاعفة', img: 'x20000', price: '4,999.99' }
     ]
   },
   {
     group: 'فضة',
-    img: IMG.silver,
     items: [
       { name: '39 فضة', img: 's39', price: '19.99' },
       { name: '99 فضة', img: 's99', price: '49.99' },
       { name: '499 فضة', img: 's499', price: '249.99' },
       { name: '999 فضة', img: 's999', price: '499.99' },
       { name: '1,999 فضة', img: 's1999', price: '999.99' },
-      { name: '4,999 فضة', img: 's4999', price: '2,499.99' }
+      { name: '4,999 فضة', img: 's4999', price: '2,499.99' },
+      { name: '9,999 فضة', img: 's9999', price: '4,999.99' }
     ]
   },
   {
     group: 'التصريح (Star Pass)',
-    img: IMG.pass,
     items: [
-      { name: 'تصريح نجم مميز — 1,999 فضة', price: '999.99' },
-      { name: 'تصريح عادي — 999 فضة', price: '499.99' }
+      { name: 'تذكرة Starpass Rivals 27', img: 'stpass27', price: '449.99' }
+    ]
+  },
+  {
+    group: 'باقات Rivals 27',
+    note: 'حد 1 لكل حساب',
+    items: [
+      { name: 'باقة Rivals 27 — لاعب Rivals 27 بإجمالي 116-121 + قسيمة درافت', img: 'rivals27', price: '49.99' },
+      { name: 'باقة Rivals 27 بلس — بإجمالي 120-123 + 3 قسائم درافت', img: 'rivals27plus', price: '249.99' },
+      { name: 'باقة Rivals 27 ألترا — بإجمالي 120-123 + 7 قسائم درافت', img: 'rivals27ultra', price: '499.99' }
+    ]
+  },
+  {
+    group: 'عروض المتجر الإلكتروني',
+    note: 'حد 1 لكل حساب',
+    items: [
+      { name: 'عرض الويب لمرة واحدة — 1000 نقطة FC', img: 'web1000', price: '99.99' }
+    ]
+  },
+  {
+    group: 'معززات الويب اليومية',
+    note: 'معزز واحد يوميًا',
+    items: [
+      { name: 'معزز الويب اليومي A — نقاط FC أكثر بـ 33%', img: 'boostA', price: '49.99' },
+      { name: 'معزز الويب اليومي B', img: 'boostB', price: '79.99' },
+      { name: 'معزز الويب اليومي C — نقاط FC أكثر بـ 25%', img: 'boostC', price: '199.99' },
+      { name: 'معزز الويب اليومي D — نقاط FC أكثر بـ 21%', img: 'boostD', price: '249.99' }
+    ]
+  },
+  {
+    group: 'عروض FP اليومية + قسائم Draft',
+    note: 'حد 1 يوميًا / أسبوعيًا',
+    items: [
+      { name: 'حزمة 115 FP + قسيمة Draft', img: 'fp115', price: '49.99' },
+      { name: 'حزمة 650 FP + 2 قسيمة Draft', img: 'fp650', price: '249.99' },
+      { name: 'حزمة 1,100 FP + 4 قسائم Draft', img: 'fp1100', price: '499.99' },
+      { name: 'حزمة 2,100 FP + 8 قسائم Draft', img: 'fp2100', price: '999.99' },
+      { name: 'حزمة 5,200 FP + 20 قسيمة Draft', img: 'fp5200', price: '2,499.99' },
+      { name: 'حزمة 10,400 FP + 40 قسيمة Draft', img: 'fp10400', price: '4,999.99' }
     ]
   }
 ];
